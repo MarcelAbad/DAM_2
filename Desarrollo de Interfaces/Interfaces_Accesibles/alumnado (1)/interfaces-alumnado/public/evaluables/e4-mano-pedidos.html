@@ -85,6 +85,7 @@ zona.querySelectorAll('button[data-e]').forEach((boton) => { // Para cada boton 
   boton.addEventListener('click', () => cambiarEstado(boton.dataset.e)); // ...al hacer clic enviamos SU estado (dataset.e lee el valor de data-e).
 }); // Fin del forEach. Paso 7: asi se pueden probar primero con el raton.
 
+
 // bucle() se repite en cada fotograma de la camara.
 function bucle() { // Se llama a si misma al final con requestAnimationFrame.
   if (video.currentTime === ultimoFrame) { // Si la camara todavia no ha dado un fotograma nuevo...

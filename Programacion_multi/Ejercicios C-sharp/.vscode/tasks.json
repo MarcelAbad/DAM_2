@@ -1,0 +1,27 @@
+{
+    // Ctrl+Shift+B ejecuta el archivo .cs que esté abierto, usando el .NET de Unity.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Ejecutar C# abierto",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "$d = 'C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.7f1\\Editor\\Data\\DotNetSdk\\dotnet.exe'; $p = Join-Path $env:LOCALAPPDATA 'ProbarCS'; if (-not (Test-Path \"$p\\ProbarCS.csproj\")) { & $d new console -o $p --force | Out-Null }; Copy-Item -LiteralPath '${file}' -Destination \"$p\\Program.cs\" -Force; (Get-Item \"$p\\Program.cs\").LastWriteTime = Get-Date; & $d run --project $p --property:Nullable=disable"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true,
+                "focus": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}

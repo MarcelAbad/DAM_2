@@ -13,6 +13,7 @@ object E01Catalogo {
   require(incoming.map { it.club }.distinct().size == 1) { "El lote mezcla varios clubes" }
   // 3. Cada ficha necesita nombre, club, posición permitida y fuente HTTPS.
   incoming.forEach {
+   require(it.id > 0) { "El ID debe ser positivo" }
    require(it.name.isNotBlank() && it.club.isNotBlank()) { "Ficha sin nombre o club" }
    require(it.position in positions) { "Posición no admitida: ${it.position}" }
    require(it.source.startsWith("https://")) { "La fuente debe ser HTTPS" }
